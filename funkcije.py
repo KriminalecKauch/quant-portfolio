@@ -12,6 +12,10 @@ def prenesi_donose(delnice, obdobje):
     return cene.pct_change()
 
 
+def letna_volatilnost(donosi):
+    return donosi.std() * 252 ** 0.5
+
+
 print("Sprememba s 1000 € na 621 €:", donos_v_odstotkih(1000, 621), "%")
 print("Rast z 900 € na 1000 €:", donos_v_odstotkih(900, 1000), "%")
 print("Rast s 500 € na 1000 €:", donos_v_odstotkih(500, 1000), "%")
@@ -25,3 +29,7 @@ print()
 donosi_msft = prenesi_donose("MSFT", "1y")
 print("Volatilnost MSFT (1 leto):")
 print(donosi_msft.std())
+print()
+
+print("Letna volatilnost AAPL in NVDA (6 mesecev):")
+print(letna_volatilnost(donosi))
