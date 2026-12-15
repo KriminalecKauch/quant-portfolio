@@ -4,6 +4,6 @@ Projekt za učenje kvantitativnega trgovanja v Pythonu
 - prenese cene delnic z Yahoo Finance
 - izračuna dnevne donose in povprečni donos
 - izračuna volatilnost
-- nariše graf donosovž
+- nariše graf donosov
 - primerja več delnic in izpiše mesečni pregled
 - izračuna največji padec od vrha in najhujši dan
