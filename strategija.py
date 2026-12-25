@@ -2,14 +2,15 @@ import yfinance as yf
 import matplotlib.pyplot as plt
 
 delnica = "MSFT"
+dni = 50
 
 podatki = yf.download(delnica, period="1y")
 cene = podatki["Close"][delnica].dropna()
 donosi = cene.pct_change()
 
-povprecje_20 = cene.rolling(20).mean()
+povprecje = cene.rolling(dni).mean()
 
-signal = cene > povprecje_20
+signal = cene > povprecje
 pozicija = signal.shift(1, fill_value=False)
 
 donosi_strategije = donosi * pozicija
