@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 delnica = "MSFT"
 dni = 50
 
-podatki = yf.download(delnica, period="1y")
+podatki = yf.download(delnica, period="5y")
 cene = podatki["Close"][delnica].dropna()
 donosi = cene.pct_change()
 
