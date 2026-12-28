@@ -15,10 +15,14 @@ def backtest(delnica, dni, obdobje, strosek):
     vrednost_kupi_drzi = 1000 * (1 + donosi).cumprod()
     vrednost_strategije = 1000 * (1 + donosi_strategije).cumprod()
 
+    vrednost_prejsnji_dan = vrednost_strategije.shift(1, fill_value=1000)
+    placani_stroski = (vrednost_prejsnji_dan * posli * strosek).sum()
+
     print(delnica)
     print("  kupi in drži:", round(vrednost_kupi_drzi.iloc[-1]), "€")
     print("  strategija:  ", round(vrednost_strategije.iloc[-1]), "€")
     print("  število poslov:", posli.sum())
+    print("  plačani stroški:", round(placani_stroski), "€")
 
 
 delnice = ["AAPL", "MSFT", "NVDA", "GOOGL", "AMZN"]
